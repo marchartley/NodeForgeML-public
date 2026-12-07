@@ -1,0 +1,117 @@
+{
+  "name": "split-before-extraction",
+  "description": "Executable fixture. Replace $DATASET with an imported dataset ID.",
+  "graph": {
+    "version": 2,
+    "nodes": [
+      {
+        "id": "dataset",
+        "kind": "dataset",
+        "params": {
+          "dataset_id": "$DATASET"
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "split",
+        "kind": "split",
+        "params": {
+          "stratify": false
+        },
+        "position": {
+          "x": 330,
+          "y": 120
+        }
+      },
+      {
+        "id": "extract",
+        "kind": "extract",
+        "params": {
+          "target": "target"
+        },
+        "position": {
+          "x": 660,
+          "y": 0
+        }
+      },
+      {
+        "id": "test-extract",
+        "kind": "extract",
+        "params": {
+          "target": "target"
+        },
+        "position": {
+          "x": 990,
+          "y": 120
+        }
+      },
+      {
+        "id": "model",
+        "kind": "model",
+        "params": {
+          "n_estimators": 10
+        },
+        "position": {
+          "x": 1320,
+          "y": 0
+        }
+      },
+      {
+        "id": "evaluate",
+        "kind": "evaluate",
+        "params": {},
+        "position": {
+          "x": 1650,
+          "y": 120
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "dataset-data-split-dataset",
+        "source": "dataset",
+        "sourceHandle": "data",
+        "target": "split",
+        "targetHandle": "dataset"
+      },
+      {
+        "id": "split-training_dataset-extract-data",
+        "source": "split",
+        "sourceHandle": "training_dataset",
+        "target": "extract",
+        "targetHandle": "data"
+      },
+      {
+        "id": "split-testing_dataset-test-extract-data",
+        "source": "split",
+        "sourceHandle": "testing_dataset",
+        "target": "test-extract",
+        "targetHandle": "data"
+      },
+      {
+        "id": "extract-pairs-model-training",
+        "source": "extract",
+        "sourceHandle": "pairs",
+        "target": "model",
+        "targetHandle": "training"
+      },
+      {
+        "id": "test-extract-pairs-model-testing",
+        "source": "test-extract",
+        "sourceHandle": "pairs",
+        "target": "model",
+        "targetHandle": "testing"
+      },
+      {
+        "id": "model-predictions-evaluate-predictions",
+        "source": "model",
+        "sourceHandle": "predictions",
+        "target": "evaluate",
+        "targetHandle": "predictions"
+      }
+    ]
+  }
+}

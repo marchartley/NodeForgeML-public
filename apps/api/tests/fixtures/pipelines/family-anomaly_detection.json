@@ -1,0 +1,144 @@
+{
+  "name": "Anomaly Detection",
+  "description": "CPU example. Replace $DATASET with the ID of the dataset described in examples/model-families/README.md.",
+  "graph": {
+    "version": 2,
+    "nodes": [
+      {
+        "id": "dataset",
+        "kind": "dataset",
+        "params": {
+          "dataset_id": "$DATASET"
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "extract",
+        "kind": "extract",
+        "params": {
+          "target": "",
+          "features": [
+            "x",
+            "y"
+          ]
+        },
+        "position": {
+          "x": 330,
+          "y": 120
+        }
+      },
+      {
+        "id": "split",
+        "kind": "split",
+        "params": {
+          "stratify": false
+        },
+        "position": {
+          "x": 660,
+          "y": 0
+        }
+      },
+      {
+        "id": "preprocess",
+        "kind": "preprocess",
+        "params": {},
+        "position": {
+          "x": 990,
+          "y": 120
+        }
+      },
+      {
+        "id": "test-normalization",
+        "kind": "preprocess",
+        "params": {},
+        "position": {
+          "x": 1320,
+          "y": 0
+        }
+      },
+      {
+        "id": "model",
+        "kind": "model",
+        "params": {
+          "task": "anomaly_detection",
+          "algorithm": "isolation_forest",
+          "n_estimators": 10
+        },
+        "position": {
+          "x": 1650,
+          "y": 120
+        }
+      },
+      {
+        "id": "evaluate",
+        "kind": "evaluate",
+        "params": {},
+        "position": {
+          "x": 1980,
+          "y": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "dataset-data-extract-data",
+        "source": "dataset",
+        "sourceHandle": "data",
+        "target": "extract",
+        "targetHandle": "data"
+      },
+      {
+        "id": "extract-pairs-split-data",
+        "source": "extract",
+        "sourceHandle": "pairs",
+        "target": "split",
+        "targetHandle": "data"
+      },
+      {
+        "id": "split-training-preprocess-data",
+        "source": "split",
+        "sourceHandle": "training",
+        "target": "preprocess",
+        "targetHandle": "data"
+      },
+      {
+        "id": "split-testing-test-normalization-data",
+        "source": "split",
+        "sourceHandle": "testing",
+        "target": "test-normalization",
+        "targetHandle": "data"
+      },
+      {
+        "id": "preprocess-transform-test-normalization-transform",
+        "source": "preprocess",
+        "sourceHandle": "transform",
+        "target": "test-normalization",
+        "targetHandle": "transform"
+      },
+      {
+        "id": "preprocess-data-model-training",
+        "source": "preprocess",
+        "sourceHandle": "data",
+        "target": "model",
+        "targetHandle": "training"
+      },
+      {
+        "id": "test-normalization-data-model-testing",
+        "source": "test-normalization",
+        "sourceHandle": "data",
+        "target": "model",
+        "targetHandle": "testing"
+      },
+      {
+        "id": "model-predictions-evaluate-predictions",
+        "source": "model",
+        "sourceHandle": "predictions",
+        "target": "evaluate",
+        "targetHandle": "predictions"
+      }
+    ]
+  }
+}

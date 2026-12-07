@@ -1,0 +1,193 @@
+{
+  "dataset": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "data",
+        "type": "dataset",
+        "required": false
+      }
+    ]
+  },
+  "extract": {
+    "inputs": [
+      {
+        "name": "data",
+        "type": "dataset",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "pairs",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "input",
+        "type": "features",
+        "required": false
+      },
+      {
+        "name": "output",
+        "type": "targets",
+        "required": false
+      }
+    ]
+  },
+  "split": {
+    "inputs": [
+      {
+        "name": "dataset",
+        "type": "dataset",
+        "required": false
+      },
+      {
+        "name": "data",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "input",
+        "type": "features",
+        "required": false
+      },
+      {
+        "name": "output",
+        "type": "targets",
+        "required": false
+      }
+    ],
+    "outputs": [
+      {
+        "name": "training",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "testing",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "training_dataset",
+        "type": "dataset",
+        "required": false
+      },
+      {
+        "name": "testing_dataset",
+        "type": "dataset",
+        "required": false
+      }
+    ]
+  },
+  "preprocess": {
+    "inputs": [
+      {
+        "name": "data",
+        "type": "paired_data",
+        "required": true
+      },
+      {
+        "name": "transform",
+        "type": "normalization",
+        "required": false
+      }
+    ],
+    "outputs": [
+      {
+        "name": "data",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "transform",
+        "type": "normalization",
+        "required": false
+      }
+    ]
+  },
+  "denormalize": {
+    "inputs": [
+      {
+        "name": "data",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "predictions",
+        "type": "predictions",
+        "required": false
+      },
+      {
+        "name": "transform",
+        "type": "normalization",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "data",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "predictions",
+        "type": "predictions",
+        "required": false
+      }
+    ]
+  },
+  "model": {
+    "inputs": [
+      {
+        "name": "training",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "testing",
+        "type": "paired_data",
+        "required": false
+      },
+      {
+        "name": "training_input",
+        "type": "features",
+        "required": false
+      },
+      {
+        "name": "training_output",
+        "type": "targets",
+        "required": false
+      }
+    ],
+    "outputs": [
+      {
+        "name": "model",
+        "type": "model",
+        "required": false
+      },
+      {
+        "name": "predictions",
+        "type": "predictions",
+        "required": false
+      }
+    ]
+  },
+  "evaluate": {
+    "inputs": [
+      {
+        "name": "predictions",
+        "type": "predictions",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "metrics",
+        "type": "metrics",
+        "required": false
+      }
+    ]
+  }
+}

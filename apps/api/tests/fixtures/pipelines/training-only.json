@@ -1,0 +1,65 @@
+{
+  "name": "training-only",
+  "description": "Executable fixture. Replace $DATASET with an imported dataset ID.",
+  "graph": {
+    "version": 2,
+    "nodes": [
+      {
+        "id": "dataset",
+        "kind": "dataset",
+        "params": {
+          "dataset_id": "$DATASET"
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "extract",
+        "kind": "extract",
+        "params": {
+          "target": "target"
+        },
+        "position": {
+          "x": 330,
+          "y": 120
+        }
+      },
+      {
+        "id": "model",
+        "kind": "model",
+        "params": {
+          "n_estimators": 10
+        },
+        "position": {
+          "x": 660,
+          "y": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "dataset-data-extract-data",
+        "source": "dataset",
+        "sourceHandle": "data",
+        "target": "extract",
+        "targetHandle": "data"
+      },
+      {
+        "id": "extract-input-model-training_input",
+        "source": "extract",
+        "sourceHandle": "input",
+        "target": "model",
+        "targetHandle": "training_input"
+      },
+      {
+        "id": "extract-output-model-training_output",
+        "source": "extract",
+        "sourceHandle": "output",
+        "target": "model",
+        "targetHandle": "training_output"
+      }
+    ]
+  }
+}

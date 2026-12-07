@@ -1,0 +1,96 @@
+[
+  {
+    "task": "classification",
+    "data": "clusters.csv",
+    "images": []
+  },
+  {
+    "task": "regression",
+    "data": "regression.csv",
+    "images": []
+  },
+  {
+    "task": "clustering",
+    "data": "clusters.csv",
+    "images": []
+  },
+  {
+    "task": "anomaly_detection",
+    "data": "clusters.csv",
+    "images": []
+  },
+  {
+    "task": "dimensionality_reduction",
+    "data": "clusters.csv",
+    "images": []
+  },
+  {
+    "task": "retrieval",
+    "data": "clusters.csv",
+    "images": []
+  },
+  {
+    "task": "text_classification",
+    "data": "text-smoke.csv",
+    "images": []
+  },
+  {
+    "task": "forecasting",
+    "data": "forecast.csv",
+    "images": []
+  },
+  {
+    "task": "image_segmentation",
+    "data": null,
+    "images": [
+      "segmentation/inputs/0000.png",
+      "segmentation/inputs/0001.png",
+      "segmentation/inputs/0002.png",
+      "segmentation/inputs/0003.png",
+      "segmentation/inputs/0004.png",
+      "segmentation/inputs/0005.png",
+      "segmentation/outputs/0000.png",
+      "segmentation/outputs/0001.png",
+      "segmentation/outputs/0002.png",
+      "segmentation/outputs/0003.png",
+      "segmentation/outputs/0004.png",
+      "segmentation/outputs/0005.png"
+    ]
+  },
+  {
+    "task": "image_restoration",
+    "data": null,
+    "images": [
+      "restoration/inputs/0000.png",
+      "restoration/inputs/0001.png",
+      "restoration/inputs/0002.png",
+      "restoration/inputs/0003.png",
+      "restoration/inputs/0004.png",
+      "restoration/inputs/0005.png",
+      "restoration/outputs/0000.png",
+      "restoration/outputs/0001.png",
+      "restoration/outputs/0002.png",
+      "restoration/outputs/0003.png",
+      "restoration/outputs/0004.png",
+      "restoration/outputs/0005.png"
+    ]
+  },
+  {
+    "task": "image_translation",
+    "data": null,
+    "images": [
+      "restoration/inputs/0000.png",
+      "restoration/inputs/0001.png",
+      "restoration/inputs/0002.png",
+      "restoration/inputs/0003.png",
+      "restoration/inputs/0004.png",
+      "restoration/inputs/0005.png",
+      "restoration/outputs/0000.png",
+      "restoration/outputs/0001.png",
+      "restoration/outputs/0002.png",
+      "restoration/outputs/0003.png",
+      "restoration/outputs/0004.png",
+      "restoration/outputs/0005.png"
+    ]
+  }
+]

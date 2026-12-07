@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "name": "External linear regressor",
+  "format": "sklearn",
+  "task": "regression",
+  "features": ["x"]
+}

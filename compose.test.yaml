@@ -1,0 +1,32 @@
+# Isolated browser-test application. Source fixtures are read-only; state is temporary.
+services:
+  api:
+    build:
+      context: ./apps/api
+    environment:
+      NODEFORGE_DATA_DIR: /tmp/nodeforge-test-data
+      NODEFORGE_IMAGE_ROOTS: /datasets
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - ./apps/web/e2e/fixtures:/datasets:ro
+    ports:
+      - "127.0.0.1:18000:8000"
+    init: true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2).close()"
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  web:
+    build:
+      context: ./apps/web
+    ports:
+      - "127.0.0.1:15173:8080"
+    depends_on:
+      api:
+        condition: service_healthy

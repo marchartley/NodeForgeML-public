@@ -1,0 +1,34 @@
+{
+  "classification": [
+    "random_forest",
+    "decision_tree",
+    "logistic_regression",
+    "svm",
+    "knn",
+    "naive_bayes",
+    "gradient_boosting",
+    "mlp"
+  ],
+  "regression": [
+    "random_forest",
+    "decision_tree",
+    "linear_regression",
+    "ridge",
+    "lasso",
+    "elastic_net",
+    "svr",
+    "gradient_boosting",
+    "quantile",
+    "knn",
+    "mlp"
+  ],
+  "clustering": ["kmeans", "gaussian_mixture", "dbscan", "agglomerative"],
+  "anomaly_detection": ["isolation_forest", "one_class_svm"],
+  "dimensionality_reduction": ["pca", "truncated_svd"],
+  "retrieval": ["nearest_neighbors", "text_retrieval"],
+  "text_classification": ["tfidf_logistic", "tfidf_naive_bayes"],
+  "image_translation": ["pix2pix"],
+  "forecasting": ["lagged_ridge"],
+  "image_segmentation": ["unet_binary"],
+  "image_restoration": ["unet_l1"]
+}

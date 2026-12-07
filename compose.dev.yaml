@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      target: dev
+    ports: !override
+      - "127.0.0.1:5173:5173"
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules

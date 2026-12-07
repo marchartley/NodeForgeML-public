@@ -1,0 +1,165 @@
+{
+  "name": "Custom Python regression",
+  "description": "Executable fixture. Replace $DATASET with an imported dataset ID.",
+  "graph": {
+    "version": 2,
+    "nodes": [
+      {
+        "id": "dataset",
+        "kind": "script",
+        "params": {
+          "source": "# nodeforge: {\"version\":1,\"name\":\"Linear sample data\",\"inputs\":{},\"outputs\":{\"data\":\"dataset\"}}\ndef run(inputs, context):\n    from nodeforge_api.script_api import dataset\n    return {\"data\": dataset({\"x\": list(range(40)), \"target\": [3*i+7 for i in range(40)]})}\n"
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "extract",
+        "kind": "extract",
+        "params": {
+          "target": "target"
+        },
+        "position": {
+          "x": 330,
+          "y": 120
+        }
+      },
+      {
+        "id": "split",
+        "kind": "split",
+        "params": {
+          "stratify": false
+        },
+        "position": {
+          "x": 660,
+          "y": 0
+        }
+      },
+      {
+        "id": "preprocess",
+        "kind": "preprocess",
+        "params": {
+          "normalize_targets": true
+        },
+        "position": {
+          "x": 990,
+          "y": 120
+        }
+      },
+      {
+        "id": "test-normalization",
+        "kind": "preprocess",
+        "params": {},
+        "position": {
+          "x": 1320,
+          "y": 0
+        }
+      },
+      {
+        "id": "model",
+        "kind": "script",
+        "params": {
+          "source": "# nodeforge: {\"version\":1,\"name\":\"Custom linear regressor\",\"inputs\":{\"training\":\"paired_data\",\"testing\":\"paired_data\"},\"outputs\":{\"model\":\"model\",\"predictions\":\"predictions\"}}\ndef run(inputs, context):\n    from pathlib import Path\n    import joblib\n    from sklearn.linear_model import LinearRegression\n    from nodeforge_api.script_api import predictions, result\n    training, testing = inputs[\"training\"], inputs[\"testing\"]\n    estimator = LinearRegression().fit(training[\"X\"], training[\"y\"])\n    details = result(training, testing, task=\"regression\", algorithm=\"custom_linear\")\n    model = {\"type\": \"model\", \"estimator\": estimator, \"result\": details}\n    joblib.dump(model, Path(context[\"artifact_dir\"]) / \"custom-model.joblib\")\n    return {\"model\": model, \"predictions\": predictions(testing[\"y\"], estimator.predict(testing[\"X\"]), testing[\"ids\"], details, testing.get(\"normalization\"))}\n"
+        },
+        "position": {
+          "x": 1650,
+          "y": 120
+        }
+      },
+      {
+        "id": "denormalize",
+        "kind": "denormalize",
+        "params": {},
+        "position": {
+          "x": 1980,
+          "y": 0
+        }
+      },
+      {
+        "id": "evaluate",
+        "kind": "script",
+        "params": {
+          "source": "# nodeforge: {\"version\":1,\"name\":\"Custom metrics\",\"inputs\":{\"predictions\":\"predictions\"},\"outputs\":{\"metrics\":\"metrics\"}}\ndef run(inputs, context):\n    from nodeforge_api.runtime import score\n    payload = inputs[\"predictions\"]\n    metrics, details = score(payload)\n    return {\"metrics\": {\"type\":\"metrics\", \"metrics\":metrics, \"result\":{**payload[\"result\"], **details}}}\n"
+        },
+        "position": {
+          "x": 2310,
+          "y": 120
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "dataset-data-extract-data",
+        "source": "dataset",
+        "sourceHandle": "data",
+        "target": "extract",
+        "targetHandle": "data"
+      },
+      {
+        "id": "extract-pairs-split-data",
+        "source": "extract",
+        "sourceHandle": "pairs",
+        "target": "split",
+        "targetHandle": "data"
+      },
+      {
+        "id": "split-training-preprocess-data",
+        "source": "split",
+        "sourceHandle": "training",
+        "target": "preprocess",
+        "targetHandle": "data"
+      },
+      {
+        "id": "split-testing-test-normalization-data",
+        "source": "split",
+        "sourceHandle": "testing",
+        "target": "test-normalization",
+        "targetHandle": "data"
+      },
+      {
+        "id": "preprocess-transform-test-normalization-transform",
+        "source": "preprocess",
+        "sourceHandle": "transform",
+        "target": "test-normalization",
+        "targetHandle": "transform"
+      },
+      {
+        "id": "preprocess-data-model-training",
+        "source": "preprocess",
+        "sourceHandle": "data",
+        "target": "model",
+        "targetHandle": "training"
+      },
+      {
+        "id": "test-normalization-data-model-testing",
+        "source": "test-normalization",
+        "sourceHandle": "data",
+        "target": "model",
+        "targetHandle": "testing"
+      },
+      {
+        "id": "model-predictions-denormalize-predictions",
+        "source": "model",
+        "sourceHandle": "predictions",
+        "target": "denormalize",
+        "targetHandle": "predictions"
+      },
+      {
+        "id": "preprocess-transform-denormalize-transform",
+        "source": "preprocess",
+        "sourceHandle": "transform",
+        "target": "denormalize",
+        "targetHandle": "transform"
+      },
+      {
+        "id": "denormalize-predictions-evaluate-predictions",
+        "source": "denormalize",
+        "sourceHandle": "predictions",
+        "target": "evaluate",
+        "targetHandle": "predictions"
+      }
+    ]
+  }
+}
